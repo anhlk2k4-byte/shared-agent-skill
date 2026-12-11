@@ -72,13 +72,21 @@ Script chỉ copy/cập nhật sáu skill có trong repo; không xóa skill khá
 
 ## 4. Cài project-local (tùy chọn)
 
+Xem trước các thay đổi mà không tạo thư mục hoặc ghi đè file:
+
+```powershell
+.\scripts\Install-Project.ps1 -ProjectPath "D:\work\my-project" -WhatIf
+```
+
+Chạy cài đặt sau khi xem preview:
+
 ```powershell
 .\scripts\Install-Project.ps1 -ProjectPath "D:\work\my-project"
 ```
 
 Project-local skill nằm trong `.agents/skills/` và được Git commit cùng dự án. Nếu cùng skill đã tồn tại ở global và project, tránh đặt tên trùng nếu bạn không muốn có hai bản cùng tên.
 
-Script tạo `.agent-context/` và chỉ tạo `AGENTS.md` nếu file đó chưa tồn tại. Nó không ghi đè hướng dẫn hiện có.
+Script tạo `.agent-context/` và chỉ tạo `AGENTS.md` nếu file đó chưa tồn tại. Nó không ghi đè hướng dẫn hiện có. Skill có cùng tên sẽ được cập nhật; thư mục skill khác không bị xóa.
 
 ## 5. Kiểm tra
 
@@ -91,6 +99,14 @@ Kiểm tra đường dẫn cài đặt:
 ```powershell
 .\scripts\Test-Install.ps1
 ```
+
+Lệnh trên kiểm tra manifest của các skill cài global. Để kiểm tra bản project-local:
+
+```powershell
+.\scripts\Test-Install.ps1 -ProjectPath "D:\work\my-project"
+```
+
+Validator kiểm tra frontmatter `name` và `description`, đồng thời xác nhận `name` khớp với thư mục skill.
 
 ## 6. Cập nhật
 
